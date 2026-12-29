@@ -1,0 +1,6 @@
+{
+  "name": "Flour & Ledger",
+  "description": "Track bakery income, daily expenses, profit margins, category budgets, and recurring bills in one clean ledger.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

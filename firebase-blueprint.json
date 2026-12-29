@@ -1,0 +1,282 @@
+{
+  "entities": {
+    "BakeryProfile": {
+      "title": "BakeryProfile",
+      "description": "Private configuration and settings for a user's bakery ledger.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the bakery owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bakeryName": {
+          "type": "string",
+          "description": "Display name of the bakery.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO 4217 currency code used across the ledger.",
+          "enum": ["USD", "EUR", "GBP", "INR", "CAD", "AUD"]
+        },
+        "monthlyProfitTarget": {
+          "type": "number",
+          "description": "Target net profit per month in the chosen currency."
+        },
+        "sampleDataSeeded": {
+          "type": "boolean",
+          "description": "Indicates whether the user has already loaded sample bakery data."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the bakery profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the bakery profile was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "bakeryName",
+        "currency",
+        "monthlyProfitTarget",
+        "sampleDataSeeded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "A single income or expense ledger entry for the bakery.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the bakery owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "description": "Whether this entry adds revenue or incurs a cost.",
+          "enum": ["income", "expense"]
+        },
+        "amount": {
+          "type": "number",
+          "description": "Positive monetary amount for the transaction."
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Transaction date formatted as YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "description": {
+          "type": "string",
+          "description": "Short summary or counterparty name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "description": "Income source or expense category label.",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Payment channel used for this transaction.",
+          "enum": ["Cash", "Card", "Bank Transfer", "Online Order", "Check"]
+        },
+        "reference": {
+          "type": "string",
+          "description": "Optional invoice, receipt, or order reference.",
+          "maxLength": 40
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional additional details about this entry.",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the transaction was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the transaction was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "type",
+        "amount",
+        "date",
+        "description",
+        "category",
+        "paymentMethod",
+        "reference",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CategoryBudget": {
+      "title": "CategoryBudget",
+      "description": "Monthly spending cap for an expense category.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the bakery owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "description": "Expense category name.",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "type": {
+          "type": "string",
+          "description": "Category direction.",
+          "enum": ["income", "expense"]
+        },
+        "monthlyLimit": {
+          "type": "number",
+          "description": "Monthly budget target in the chosen currency."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the budget was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the budget was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "category",
+        "type",
+        "monthlyLimit",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RecurringItem": {
+      "title": "RecurringItem",
+      "description": "Recurring bakery bill or standing wholesale order.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the bakery owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Name of the recurring bill or standing order.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "type": {
+          "type": "string",
+          "description": "Income or expense direction.",
+          "enum": ["income", "expense"]
+        },
+        "amount": {
+          "type": "number",
+          "description": "Expected amount per cycle."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category assigned when posting to the ledger.",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Default payment method.",
+          "enum": ["Cash", "Card", "Bank Transfer", "Online Order", "Check"]
+        },
+        "frequency": {
+          "type": "string",
+          "description": "How often the item recurs.",
+          "enum": ["Weekly", "Biweekly", "Monthly"]
+        },
+        "nextDueDate": {
+          "type": "string",
+          "format": "date",
+          "description": "Next scheduled date formatted as YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the recurring schedule is active."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "type",
+        "amount",
+        "category",
+        "paymentMethod",
+        "frequency",
+        "nextDueDate",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/bakeries/{ownerId}": {
+      "schema": { "$ref": "#/entities/BakeryProfile" },
+      "description": "Stores each owner's bakery settings and one-time seed flag."
+    },
+    "/bakeries/{ownerId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Income and expense ledger entries belonging to a bakery owner."
+    },
+    "/bakeries/{ownerId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/CategoryBudget" },
+      "description": "Monthly budget caps per category belonging to a bakery owner."
+    },
+    "/bakeries/{ownerId}/recurring/{recurringId}": {
+      "schema": { "$ref": "#/entities/RecurringItem" },
+      "description": "Recurring bakery bills and standing orders belonging to a bakery owner."
+    }
+  }
+}
